@@ -27,7 +27,7 @@ A modern, responsive static website for **MAS Container Movers**, designed to sh
 - **Responsive Design:** Fully optimized for desktop, tablet, and mobile viewports.
 - **Service Showcase:** Clear breakdown of container moving, freight transport, and logistics solutions.
 - **Fast Performance:** Lightweight static assets with minimal external dependencies for rapid page loads.
-- **Contact & Quote Inquiry:** Direct call-to-action sections for customer inquiries and service bookings.
+- **Contact & Quote Inquiry:** The home page contact form accepts general inquiries and quote requests. Submissions are available in Netlify Forms under `contact` after deployment.
 
 ---
 

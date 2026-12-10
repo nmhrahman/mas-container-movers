@@ -208,30 +208,47 @@
     window.addEventListener("resize", () => updateTestimonials(activeTesti));
     updateTestimonials(1);
 
-    // 7. Quote Form Submission Handler (Static Client-Side Feedback)
     const quoteForm = document.getElementById("quoteForm");
     const quoteFeedback = document.getElementById("quoteFeedback");
 
     if (quoteForm && quoteFeedback) {
-        quoteForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const name = document.getElementById("quoteName").value.trim();
-            const email = document.getElementById("quoteEmail").value.trim();
-            const mobile = document.getElementById("quoteMobile").value.trim();
-            const service = document.getElementById("quoteService").value;
+        const submitButton = quoteForm.querySelector('button[type="submit"]');
 
-            quoteFeedback.classList.remove("d-none", "alert-success", "alert-danger");
+        function showQuoteFeedback(message, variant) {
+            quoteFeedback.className = `alert alert-${variant} mt-3 mb-0`;
+            quoteFeedback.textContent = message;
+        }
 
-            if (!name || !email || !mobile || !service) {
-                quoteFeedback.classList.add("alert-danger");
-                quoteFeedback.textContent = "Please fill in your name, email, mobile number, and select a service.";
+        quoteForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (submitButton.disabled) return;
+
+            const fields = new FormData(quoteForm);
+            const blankField = ["name", "message"].find((field) => !fields.get(field).trim());
+            if (blankField) {
+                showQuoteFeedback(`Please enter your ${blankField}.`, "danger");
+                quoteForm.elements.namedItem(blankField).focus();
                 return;
             }
 
-            quoteFeedback.classList.add("alert-success");
-            quoteFeedback.innerHTML =
-                `<strong>Thank you, ${escapeHtml(name)}!</strong> Your quote request for <strong>${escapeHtml(service)}</strong> has been recorded. For immediate dispatch assistance, call <a href="tel:9500835010" class="fw-bold text-decoration-underline">9500835010</a> or <a href="tel:9789492786" class="fw-bold text-decoration-underline">9789492786</a>.`;
-            quoteForm.reset();
+            submitButton.disabled = true;
+            showQuoteFeedback("Sending your message…", "info");
+
+            try {
+                const response = await fetch("/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: new URLSearchParams(fields).toString()
+                });
+                if (!response.ok) throw new Error("Contact submission failed.");
+
+                quoteForm.reset();
+                showQuoteFeedback("Thanks! Your message has been sent.", "success");
+            } catch {
+                showQuoteFeedback("We couldn't send your message. Please try again or call us using the numbers listed here.", "danger");
+            } finally {
+                submitButton.disabled = false;
+            }
         });
     }
 
@@ -259,14 +276,4 @@
             backToTop.classList.remove("show");
         }
     });
-
-    function escapeHtml(str) {
-        return str.replace(/[&<>"']/g, (ch) => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            "\"": "&quot;",
-            "'": "&#39;"
-        }[ch]));
-    }
 })();
