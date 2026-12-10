@@ -479,11 +479,11 @@
     <section id="quote" class="container-xxl py-5">
         <div class="container py-4">
             <div class="row g-5 align-items-center">
-                <div class="col-lg-5 reveal-left">
-                    <h6 class="section-eyebrow text-uppercase mb-2">Get A Quote</h6>
-                    <h1 class="mb-4 fw-bold section-heading">Request A Free Quote!</h1>
+                <div class="col-lg-5">
+                    <h6 class="section-eyebrow text-uppercase mb-2">Contact Us</h6>
+                    <h1 class="mb-4 fw-bold section-heading">How can we help?</h1>
                     <p class="mb-4 text-secondary">
-                        Fill out this form with your container size, route, and cargo details. Our dispatch and logistics team is ready to send you a fast, transparent quotation.
+                        Send our dispatch and logistics team a message or request a free quote. For a quote, include your pickup and delivery locations, container size, and cargo type.
                     </p>
                     <div class="d-flex align-items-center">
                         <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-crimson rounded-2" style="width: 64px; height: 64px;">
@@ -500,22 +500,30 @@
                     </div>
                 </div>
 
-                <div class="col-lg-7 reveal-right">
-                    <div class="quote-form-box text-center p-4 p-md-5 rounded-3">
-                        <form id="quoteForm" novalidate>
+                <div class="col-lg-7">
+                    <div class="quote-form-box p-4 p-md-5 rounded-3">
+                        <form id="quoteForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                            <input type="hidden" name="form-name" value="contact">
+                            <div hidden>
+                                <label>Leave this field blank <input name="bot-field" autocomplete="off" tabindex="-1"></label>
+                            </div>
                             <div class="row g-3">
                                 <div class="col-12 col-sm-6">
-                                    <input type="text" id="quoteName" class="form-control border-0" placeholder="Your Name" required style="height: 55px;">
+                                    <label class="form-label fw-semibold" for="quoteName">Name</label>
+                                    <input type="text" id="quoteName" name="name" class="form-control border-0" autocomplete="name" maxlength="120" required style="height: 55px;">
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <input type="email" id="quoteEmail" class="form-control border-0" placeholder="Your Email" required style="height: 55px;">
+                                    <label class="form-label fw-semibold" for="quoteEmail">Email</label>
+                                    <input type="email" id="quoteEmail" name="email" class="form-control border-0" autocomplete="email" maxlength="254" required style="height: 55px;">
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <input type="tel" id="quoteMobile" class="form-control border-0" placeholder="Your Mobile" required style="height: 55px;">
+                                    <label class="form-label fw-semibold" for="quoteMobile">Phone <span class="text-secondary fw-normal">(optional)</span></label>
+                                    <input type="tel" id="quoteMobile" name="phone" class="form-control border-0" autocomplete="tel" maxlength="40" style="height: 55px;">
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <select id="quoteService" class="form-select border-0" style="height: 55px;" required>
-                                        <option value="" selected>Select A Service</option>
+                                    <label class="form-label fw-semibold" for="quoteService">Service <span class="text-secondary fw-normal">(optional)</span></label>
+                                    <select id="quoteService" name="service" class="form-select border-0" style="height: 55px;">
+                                        <option value="" selected>Select a service</option>
                                         <option value="Container Transport">Container Transport (20ft / 40ft)</option>
                                         <option value="Trailer Services">Trailer Services (Skeletal / Flatbed)</option>
                                         <option value="Logistics Solutions">End-to-End Logistics Solutions</option>
@@ -528,13 +536,16 @@
                                     </select>
                                 </div>
                                 <div class="col-12">
-                                    <textarea id="quoteNote" class="form-control border-0" rows="3" placeholder="Special Note (Origin, Destination, Container Size, Cargo Type)"></textarea>
+                                    <label class="form-label fw-semibold" for="quoteNote">Message</label>
+                                    <textarea id="quoteNote" name="message" class="form-control border-0" rows="4" maxlength="3000" required></textarea>
                                 </div>
                                 <div class="col-12">
-                                    <button class="btn btn-crimson w-100 py-3 fw-bold fs-6" type="submit">Submit</button>
+                                    <button class="btn btn-crimson w-100 py-3 fw-bold fs-6" type="submit">Send message</button>
                                 </div>
                             </div>
-                            <div id="quoteFeedback" class="alert mt-3 mb-0 d-none text-start" role="alert"></div>
+                            <div role="status" aria-atomic="true">
+                                <p id="quoteFeedback" class="mb-0"></p>
+                            </div>
                         </form>
                     </div>
                 </div>
